@@ -26,6 +26,18 @@ SushiSeedSearch は静的サイトです。Cloudflare Pages の Direct Upload �
 
 PR では認証情報を使いません。本番用の権限は公開ステップだけに渡します。シークレットが不足している場合は設定確認ジョブが警告を出し、公開ジョブはスキップされます。テストの成功と公開の完了は個別に確認できます。
 
+## ローカルテスト
+
+[ローカル起動の準備](../README.md#ローカル起動)を済ませてから実行します。初回ビルドで WASI SDK 35 を取得します。インストール済みの SDK を使う場合は `WASI_SDK_PATH` を指定します。
+
+```sh
+npx playwright install --with-deps --only-shell chromium firefox webkit
+npm run check
+npm run test:touch
+```
+
+`npm run check` でシミュレータと Chromium、`npm run test:touch` で Firefox と WebKit をテストします。
+
 ## 検証
 
 - **Simulator and browser** でシード照合・再挑戦・目標到達・在庫・再読込を確認します。WebGPU のコードは Chromium のソフトウェアアダプターで、符号境界や再抽選を含む小さな区間を CPU 版と比較します。

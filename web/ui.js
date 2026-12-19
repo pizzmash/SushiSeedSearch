@@ -64,39 +64,11 @@ export const active = value => value ? 'aria-current="true"' : ''
 export const tick = value => value ? 'checked' : ''
 export const note = (text,kind='') => '<div class="notice '+kind+'">'+icon(kind==='good'?'done':'info',18)+'<span>'+esc(text)+'</span></div>'
 
-// Original small, self-contained illustrations. Solid outlines keep the
-// seven varieties recognizable in both the palette and dense timelines.
-const rice='<path d="M10 32Q10 24 22 23L55 22Q66 22 65 35Q64 46 51 47H23Q9 46 10 32Z" fill="#fdfcfa"/>'+
-  '<path d="M14 36Q18 42 29 42H53Q60 42 63 37Q61 45 52 45H23Q15 45 14 36Z" fill="#dddced" stroke="none"/>'+
-  '<path d="M25 38l3-1m7 3h2m11-3 2 1" fill="none" stroke="#d3d4e6" stroke-width="1.7"/>'
-const fillet=(base,edge,line)=>rice+
-  '<path fill="'+base+'" d="M3 30C8 13 31 8 51 11Q70 13 73 26Q75 33 64 31Q43 27 13 36Q1 39 3 30Z"/>'+
-  '<path fill="'+edge+'" stroke="none" d="M5 31Q10 31 17 29Q42 22 65 27L71 26Q74 32 62 29Q43 26 10 35Q4 36 5 31Z"/>'+
-  '<path fill="none" stroke="'+line+'" stroke-width="3" d="M16 29Q24 25 32 15M32 26Q41 21 47 14M47 25Q54 22 60 16"/>'+
-  '<path fill="none" stroke="white" opacity=".55" d="M12 23l5-3"/>'
-const nori='<path d="M9 22C8 11 57 2 66 18L65 37Q64 46 35 47Q10 48 10 40Z" fill="#293d39"/>'+
-  '<path d="M16 34v6M21 36v4M57 32v6" stroke="#496053"/>'+
-  '<ellipse cx="37.5" cy="21" rx="28.5" ry="12.5" fill="#152521"/>'
-const roe=[[14,22],[21,16],[30,15],[38,12],[47,12],[55,15],[61,20],[47,21],[36,21],[24,23],[16,27],[30,28],[42,27],[54,24]]
-  .map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="6" fill="'+(i%2?'#ff7232':'#f95621')+
-    '" stroke="#a83520" stroke-width="1.1"/><circle cx="-1" cy="-2" r="1.6" fill="#fff9e5" stroke="none"/></g>').join('')
-const images=[
-  fillet('#ff5869','#d8314b','#ffb6bd'),
-  fillet('#ff9043','#ea6129','#ffe3be'),
-  fillet('#fcfdff','#dce1ff','#bcc8eb'),
-  nori+'<path fill="#ffae21" stroke="#ed771b" d="M12 21Q15 14 24 15Q32 7 39 12Q46 8 51 13Q62 12 63 21Q60 31 32 31Q13 31 12 21Z"/>'+
-    '<path fill="none" stroke="#ffdc5c" stroke-width="5" d="M17 21Q20 17 27 17M29 25Q34 18 44 16M44 24Q48 19 57 18"/>',
-  nori+roe,
-  rice+'<path fill="#ff7149" d="M58 20L72 9L71 18L75 23L59 27Z"/>'+
-    '<path fill="#ffb38f" d="M3 31Q12 9 43 11Q52 12 63 17L61 28Q37 26 12 36Q2 39 3 31Z"/>'+
-    '<path fill="#ff624b" stroke="none" d="M10 26Q13 25 20 33L24 31Q19 23 14 22ZM23 16Q29 21 34 28L39 27Q34 17 29 14ZM40 12Q47 20 48 26H53Q52 17 46 13Z"/>'+
-    '<path fill="none" stroke="#fff9f4" stroke-width="3" d="M17 21Q24 16 29 16M34 15L42 15M51 17L56 19"/>',
-  rice+'<path fill="#b9dfe9" d="M4 29Q10 16 34 12Q57 9 71 24Q76 31 65 31Q40 28 13 36Q2 39 4 29Z"/>'+
-    '<path fill="#4e84a3" stroke="none" d="M7 28Q19 12 43 13Q57 13 67 24Q41 15 7 28Z"/>'+
-    '<path fill="none" stroke="#ef9295" stroke-width="4" d="M14 29l9 2"/>'+
-    '<path fill="none" stroke="#f5fcff" stroke-width="2" d="M16 24Q32 17 48 20"/>'
-].map(body=>'<svg aria-hidden="true" viewBox="0 0 76 56" class="sushi"><g transform="rotate(-12 38 28)" stroke="#171420" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</g></svg>')
-export function fish(code) { return images[code]??'' }
+const sprites=['maguro','salmon','ika','uni','ikura','ebi','iwashi']
+export function fish(code) {
+  const name=sprites[code]
+  return name ? '<img class="sushi" alt="" draggable="false" src="icons/'+name+'.png">' : ''
+}
 
 export function bites(code,cls='',withNames=false) {
   return '<span class="bites '+cls+'" role="img" title="'+esc(names(code))+'" aria-label="'+esc(names(code))+'">'+

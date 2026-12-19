@@ -187,7 +187,15 @@ async function check(browser) {
   try {
     await page.goto(url)
     await wait('.ingredient')
-    assert.equal(await page.locator('.ingredient .sushi').count(),7)
+    const sprites=await page.locator('.ingredient img.sushi').evaluateAll(icons=>
+      Promise.all(icons.map(async icon=>{
+        await icon.decode()
+        return [icon.getAttribute('src'),icon.naturalWidth,icon.naturalHeight]
+      })))
+    assert.deepEqual(sprites,[
+      ['icons/maguro.png',83,53],['icons/salmon.png',83,51],['icons/ika.png',83,50],
+      ['icons/uni.png',70,60],['icons/ikura.png',70,65],['icons/ebi.png',83,56],['icons/iwashi.png',83,45]
+    ])
     await screen('start')
     await selected.hover()
     assert.equal(await color(),chosen)

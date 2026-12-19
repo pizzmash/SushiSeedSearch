@@ -6,7 +6,7 @@ import {resolve,extname} from 'node:path'
 const root=resolve('dist')
 const port=Number(process.env.PORT||4173)
 const types={'.html':'text/html', '.js':'text/javascript', '.wgsl':'text/plain',
-  '.css':'text/css', '.json':'application/json', '.wasm':'application/wasm', '.svg':'image/svg+xml'}
+  '.css':'text/css', '.json':'application/json', '.wasm':'application/wasm', '.png':'image/png'}
 const headers=(await readFile(root+'/_headers','utf8')).split('\n').filter(l=>l.startsWith('  '))
 export const server=createServer(async(req,res)=>{
   try {
