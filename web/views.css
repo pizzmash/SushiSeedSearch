@@ -83,11 +83,15 @@
 /* Planning */
 .limits,.scan,.score-panel,.handoff,.move{border-radius:12px;background:var(--high);padding:16px 20px}
 .limits,.limit,.counter,.score-panel,.scan,.handoff{display:flex;align-items:center;gap:18px;min-width:0}
-.limits{justify-content:space-between;flex-wrap:wrap}
+.limits{justify-content:space-between;flex-wrap:wrap;container-type:inline-size}
+/* Allow for the sidebar, touch targets and a longer search label. */
+@container (max-width:730px){
+  .limits .primary{flex-basis:100%}
+}
 .limit{gap:16px;flex:1;justify-content:space-between}
 .limit+ .limit{border-left:1px solid var(--edge);padding-left:20px}
 .limit label{font-size:15px;font-weight:600;white-space:nowrap}
-.counter{background:#17171b;border:1px solid var(--edge);border-radius:9px;gap:1px}
+.counter{flex:none;background:#17171b;border:1px solid var(--edge);border-radius:9px;gap:1px}
 .counter input{border:0;text-align:center;width:42px;padding:0;background:transparent;
   font-size:19px;font-weight:650;appearance:textfield}
 .counter input::-webkit-outer-spin-button,.counter input::-webkit-inner-spin-button{appearance:none;margin:0}
@@ -187,7 +191,7 @@ textarea{font:inherit;font-size:14px;resize:vertical;background:#19191c;width:10
   .limit label{font-size:14px}
   .limits .primary{min-width:112px}
   .counter .btn{width:32px}
-  .counter input{width:34px}
+  .counter input{width:40px}
   .score-panel{gap:16px;padding:14px}
   .plan-path{padding-left:16px}
   .plan-path>.line{gap:8px}
@@ -295,7 +299,7 @@ textarea{font:inherit;font-size:14px;resize:vertical;background:#19191c;width:10
   .limit{flex-direction:column;gap:6px}
   .limit+ .limit{padding-left:0;border:none}
   .counter .btn.square{width:38px;min-width:38px}
-  .counter input{width:32px}
+  .counter input{width:36px;font-size:16px}
   .counter span{margin-right:0}
   .recommendation>.line:first-child>.sub:last-child{display:none}
   .plan-option{gap:8px;grid-template-columns:1fr 1fr 1fr;padding:10px}
@@ -334,7 +338,6 @@ textarea{font:inherit;font-size:14px;resize:vertical;background:#19191c;width:10
 }
 @media (max-width:385px){
   .counter .btn.square{width:32px;min-width:32px}
-  .counter input{width:30px}
   .entry .board-tools strong{max-width:44px;overflow:hidden;white-space:nowrap;font-size:0}
   .entry .board-tools strong::after{content:"注文";font-size:14px}
   .piece small{font-size:10px}

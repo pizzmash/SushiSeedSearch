@@ -137,8 +137,9 @@ npm run dev
 ## 開発と検証
 
 ```sh
-npx playwright install --with-deps --only-shell chromium
+npx playwright install --with-deps --only-shell chromium firefox webkit
 npm run check
+npm run test:touch
 ```
 
 - [照合](web/core/opening.js)　WebGPUとCPUを切り替え、検出したシードから注文を再生成します。
@@ -146,7 +147,7 @@ npm run check
 - [採点](engine/)　60 Hzのキッチン、在庫、補充と遅延加点をシミュレートします。
 - [予習](web/core/study.js)　選んだ手順をもう一度再生し、注文と在庫を関連付けます。
 
-PRでは[GitHub Actions](.github/workflows/ci.yml)で計算と画面操作をテストします。`main` へのマージ後は、テストに合格した同じ成果物をCloudflare Pagesへ公開します。[初回の設定と検証方法](docs/deployment.md)
+PRでは[GitHub Actions](.github/workflows/ci.yml)で計算と画面操作をテストします。Chromiumで一連の操作を、FirefoxとWebKitでタッチ操作や画面幅ごとの表示を確認します。`main` へのマージ後は、テストに合格した同じ成果物をCloudflare Pagesへ公開します。[初回の設定と検証方法](docs/deployment.md)
 
 ---
 

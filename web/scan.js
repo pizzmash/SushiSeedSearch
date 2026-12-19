@@ -95,7 +95,6 @@ export async function readOrders(file) {
   const w=Math.round(bitmap.width*ratio),h=Math.round(bitmap.height*ratio)
   if(w<280||h<25) {
     bitmap.close()
-    bitmap.close()
     throw new Error('大きめの画像で、横に並んだ4皿すべてを入れてください。')
   }
   const ctx=canvas(w,h)
