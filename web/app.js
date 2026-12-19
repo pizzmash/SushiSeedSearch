@@ -86,7 +86,7 @@ function info() {
     ${(a.known_position?a.choices.slice(0,1):a.choices)?.map((c,i)=>`<dt>${a.count>1&&!a.known_position?'候補 '+(i+1)+'　':''}シード</dt>
       <dd>${esc(c.seed)}</dd><dt>現在の乱数位置</dt><dd>${esc(c.draws)} 回消費済み</dd>`).join('')||''}
     ${a.known_position&&a.count>1?'<dt>未確定</dt><dd>ロード画面の履歴</dd>':''}
-    <dt>アプリ</dt><dd>SushiSeedSearch</dd>
+    <dt>注文アイコン</dt><dd>Steam版</dd>
     <dt>計算環境</dt><dd>${esc(a.device)}</dd></dl>
     <p>シードはゲーム起動時の値です。試合中に注文が追加されたり、シャリが届いたりすると乱数位置が変わります。</p>`)
 }
