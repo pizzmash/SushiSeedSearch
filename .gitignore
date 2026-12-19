@@ -1,0 +1,10 @@
+/node_modules/
+/.tools/
+/dist/
+/.wrangler/
+/web/engine.wasm
+/test-results/
+/playwright-report/
+/.env*
+*.log
+.DS_Store
