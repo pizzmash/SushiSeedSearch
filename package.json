@@ -1,0 +1,24 @@
+{
+  "name": "sushi-seed-search",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "bash scripts/build.sh",
+    "dev": "node scripts/serve.js",
+    "pretest": "npm run build",
+    "test:browser": "node tests/browser.cjs",
+    "check": "npm test && npm run test:browser"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pizzmash/SushiSeedSearch.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/pizzmash/SushiSeedSearch/issues"
+  },
+  "homepage": "https://github.com/pizzmash/SushiSeedSearch#readme",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SushiSeedSearch ｜ スコアアタックの乱数調整</title>
+  <meta name="theme-color" content="#1a1a1e">
+  <meta name="description" content="にぎって！おすしの初期注文からシードを特定。乱数調整、得点の比較、調理手順の予習までブラウザで完結します。">
+  <link rel="icon" href="sushi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="views.css">
+  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="changes.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="shell">
+    <aside id="sidebar" aria-label="スコアアタック"></aside>
+    <header id="bar"></header>
+    <main id="main" tabindex="-1">
+      <div id="content"><p class="status">注文の照合を準備しています…</p></div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="announcer" class="sr" role="status"></div>
+  <div id="toast" role="status" hidden></div>
+  <noscript>画面を開くには JavaScript を有効にしてください。</noscript>
+</body>
+</html>

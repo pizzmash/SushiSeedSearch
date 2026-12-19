@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="326" viewBox="0 0 1280 326" role="img" aria-labelledby="title desc">
+  <title id="title">SushiSeedSearch</title>
+  <desc id="desc">An illustrated tuna nigiri in a viewfinder, beside the SushiSeedSearch wordmark.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".45">
+      <stop stop-color="#211e37"/><stop offset=".62" stop-color="#171721"/><stop offset="1" stop-color="#212039"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#7576ff" stop-opacity=".27"/><stop offset="1" stop-color="#6566ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tuna" x2=".4" y2="1">
+      <stop stop-color="#ff9493"/><stop offset=".55" stop-color="#ff5d6c"/><stop offset="1" stop-color="#ee3e59"/>
+    </linearGradient>
+    <linearGradient id="rice" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#dddafa"/>
+    </linearGradient>
+    <pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#a8a6e9" opacity=".18"/>
+    </pattern>
+    <clipPath id="edge"><rect width="1280" height="326" rx="27"/></clipPath>
+    <path id="wave" d="M-30 274Q80 216 192 278T450 263T740 266T998 258T1320 248" fill="none" stroke="#7872d1" stroke-width="1.4"/>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1280" height="326" fill="url(#night)"/>
+    <rect width="1280" height="326" fill="url(#dot)"/>
+    <circle cx="1010" cy="162" r="350" fill="url(#halo)"/>
+    <g opacity=".25" transform="translate(0 15)">
+      <use href="#wave"/><use href="#wave" y="12"/><use href="#wave" y="24"/><use href="#wave" y="36"/><use href="#wave" y="48"/><use href="#wave" y="60"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <g fill="#b6b3fc">
+        <rect x="78" y="75" width="35" height="4" rx="2"/>
+        <text x="132" y="84" font-size="19" font-weight="700" letter-spacing="4">SCORE ATTACK</text>
+      </g>
+      <text x="72" y="179" font-size="88" letter-spacing="-4" font-weight="750" fill="#fcfcff">Sushi<tspan fill="#ada8ff">Seed</tspan>Search</text>
+      <text x="78" y="230" font-size="25" fill="#d0d0e2" letter-spacing=".2">Find the seed. Plan the run. Practice each move.</text>
+    </g>
+    <g transform="translate(1000 162)">
+      <circle r="129" fill="none" stroke="#8986ce" stroke-dasharray="2 10" stroke-width="2"/>
+      <circle r="109" fill="#24233e" stroke="#7f7bcc" stroke-opacity=".32"/>
+      <g stroke-linecap="round" stroke="#c6c3ff" stroke-width="6" fill="none">
+        <path d="M-74 -100h-18q-14 0 -14 14v15M74 -100h18q14 0 14 14v15M-74 100h-18q-14 0 -14 -14v-15M74 100h18q14 0 14 -14v-15"/>
+      </g>
+      <g transform="rotate(-16)">
+        <rect x="-86" y="-4" width="177" height="72" rx="31" fill="#100f21" opacity=".65"/>
+        <rect x="-86" y="-18" width="177" height="75" rx="31" fill="url(#rice)" stroke="#17152a" stroke-width="6"/>
+        <path d="M-76 18q6 25 34 22l97-3q22 0 28-17Q77 54 52 53l-108 1q-18-2-20-36Z" fill="#c4bde6"/>
+        <path d="M-101 -13Q-74 -62 2 -60Q78 -58 108 -8Q113 12 91 12Q-6 -8 -91 18Q-116 20 -101 -13Z" fill="url(#tuna)" stroke="#17152a" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M-96 6Q-25 -19 102 0L91 9Q5 -9 -91 14Z" fill="#cc2749"/>
+        <g fill="none" stroke="#ffc4b5" stroke-width="9" stroke-linecap="round">
+          <path d="M-62 -5Q-31 -21 -19 -49M-12 -12Q17 -29 23 -48M35 -10Q56 -22 61 -35"/>
+        </g>
+        <path d="M-80 -22l15-11M-52 27l8-2M-6 32l6 2M42 21h7" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M143 -88v24m-12-12h24m-308 140v16m-8-8h16" stroke="#ffad86" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="155" cy="46" r="5" fill="#66d6aa"/>
+      <circle cx="-149" cy="-42" r="4" fill="#ada8ff"/>
+    </g>
+  </g>
+</svg>
